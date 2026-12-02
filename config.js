@@ -2764,6 +2764,7 @@ FIN`,
               { lead: "Week 5:", text: "Venus didn’t post this week on instagram because she’s practicing for the Guangzhou Open. (Click for full story)", href: "section.html?s=venus&issue=newsletter-5.html" },
               { lead: "Week 7:", text: "Venus lost in the first round of the 2026 Hong Kong Open… (Click for full story)", href: "section.html?s=venus&issue=newsletter-7.html" },
               { lead: "Week 9:", text: "This is what Venus was up 2 in 2024. She copied us in making a newsletter. (Click for full story)", href: "section.html?s=venus&issue=newsletter-9.html" },
+              { lead: "Week 11:", text: "Venus Qatar Fashion Break Down. (Click for full story)", href: "section.html?s=venus&issue=newsletter-11.html" },
             ],
           },
           {
