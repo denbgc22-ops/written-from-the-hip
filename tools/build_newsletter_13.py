@@ -345,6 +345,48 @@ j0 = pub_section.index("                      </table>\n                    </td
 pubdome = pub_section[:i0] + sub_rows + pub_section[j0:]
 
 footer = footer.replace("Thx 4 for taking the time", "Thx 4 taking the time")
+
+# subscribe button -> "Join Our Loving Family" + family progress bar under it
+FAMILY_COUNT = "699"
+footer = footer.replace("\n                    Subscribe\n", "\n                    Join Our Loving Family\n", 1)
+progress = """            <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:480px; max-width:100%; margin-top:18px; margin-bottom:12px;">
+              <tr>
+                <td align="center" width="120" style="width:120px; padding-right:10px; line-height:1.3; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:13px; color:#39ff14;">""" + FAMILY_COUNT + """ current family members</td>
+                <td style="padding:0;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:2px solid #39ff14; border-radius:9px; background-color:#0b1a0e;">
+                    <tr>
+                      <td width="3%" style="width:3%; height:14px; line-height:14px; font-size:0; background-color:#39ff14; border-radius:7px 0 0 7px;">&nbsp;</td>
+                      <td style="height:14px; line-height:14px; font-size:0;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+                <td align="center" width="120" style="width:120px; padding-left:10px; line-height:1.3; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:13px; color:#ffe81f;">A Trillion future members</td>
+              </tr>
+              <tr>
+                <td colspan="3" align="center" style="padding-top:24px; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:13px; color:#6ec6ff;">family goal <span style="color:#39ff14;">""" + FAMILY_COUNT + """</span>/<span style="color:#ffe81f;">A Trillion</span></td>
+              </tr>
+            </table>
+"""
+btn_end = "                </td>\n              </tr>\n            </table>\n          </td>\n        </tr>\n        <tr>\n          <td align=\"center\" style=\"padding:0 24px 30px;\">"
+assert btn_end in footer
+# "forward this email" box: opens a new email with this issue's link in it
+from urllib.parse import quote
+ISSUE_FILE = "newsletter-13.html"
+ISSUE_NAME = "Don't Tip Family Owned Small Businesses"
+fwd_subject = "Written From The Hip - " + ISSUE_NAME
+fwd_body = "You need to read this week's Written From The Hip: " + ISSUE_NAME + "\n\nhttps://writtenfromthehip.com/" + ISSUE_FILE + "\n\nJoin the family: https://writtenfromthehip.com/page.html?p=subscribe"
+fwd_href = "mailto:?subject=" + quote(fwd_subject) + "&amp;body=" + quote(fwd_body)
+forward = """            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:4px;">
+              <tr>
+                <td align="center" style="background-color:#ff0000; border-radius:24px;">
+                  <a href=\"""" + fwd_href + """\" style="display:block; padding:12px 28px; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:14px; color:#ffffff; text-decoration:none;">
+                    forward this email or we will find you
+                  </a>
+                </td>
+              </tr>
+            </table>
+"""
+footer = footer.replace(btn_end, btn_end.replace("            </table>\n          </td>", "            </table>\n" + progress + forward + "          </td>", 1), 1)
 out = header + welcome + nfl_divider + waiver + d_book + book + d_otd + otd + d_fark + fark + d_venus + venus + d_pub + pubdome + footer
 open(ROOT + "newsletter-13.html", "w", encoding="utf-8").write(out)
 print("written", len(out))
