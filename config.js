@@ -16,8 +16,13 @@
 const SITE = {
   /* ---- the pull quote curved across the top of the home page ------------ */
   pullQuote: {
-    text: "“Stuff that reads like what shooting an unregistered firearm feels like.”",
-    attribution: "—Uncle",
+    // [text](url) in the quote becomes a link
+    text: "“I might have found a new favorite comedy newsletter and it’s [Written From the Hip](https://link.mail.beehiiv.com/v2/c/e9f5c54fbad5c44a1895d2b144d9fc45524b9867c00802046eebb216d687b59ac4626ea35e012c63ebd8a2455f83ab693a3402bb58440b26621d0b9d4b7bef1fc43b33189ef8054543f933499dec4a0b18512b5c6990113691065841b0ef2c8f5f8eabdfc3ded87e5f9067fdb8f98250d231a0b1fc37384821057eabca69d34b57e8de37bf5eb96946b21b0b1ed8a55f98cf1db294e08cf0fe6ec19dc9c7b21a/cb20acf3775ef640). These guys are hilarious.”",
+    attribution: "-",
+    // optional picture shown after the attribution (glows yellow, links out)
+    attributionImage: "assets/images/daily-friday-quote.jpg",
+    attributionImageAlt: "The Daily Friday",
+    attributionHref: "https://dailyfriday.beehiiv.com/",
   },
 
   /* ---- the moon in the middle ------------------------------------------- */

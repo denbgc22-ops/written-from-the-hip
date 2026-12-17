@@ -62,8 +62,21 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   font-size: 18px;
   letter-spacing: 0.1em;
   color: #ffe81f;
-  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 }
+.quote-link { color: inherit; text-decoration: underline; }
+.quote-attribution-img img {
+  display: block;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  box-shadow: 0 0 14px 4px rgba(255, 232, 31, 0.75), 0 0 30px 8px rgba(255, 232, 31, 0.35);
+  transition: transform 0.15s;
+}
+.quote-attribution-img:hover img { transform: scale(1.06); }
 
 .sky { display: flex; justify-content: center; padding: 10px 0 0; }
 .stage-wrap { position: relative; width: 100%; overflow: hidden; }

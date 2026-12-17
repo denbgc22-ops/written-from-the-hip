@@ -117,9 +117,25 @@ function quoteBannerHTML() {
   if (!q || !q.text) return "";
   return (
     '<div class="quote-text">' +
-    esc(q.text) +
+    esc(q.text).replace(
+      /\[([^\]]+)\]\(([^)\s]+)\)/g,
+      '<a class="quote-link" href="$2" target="_blank" rel="noopener">$1</a>'
+    ) +
     "</div>" +
-    (q.attribution ? '<div class="quote-attribution">' + esc(q.attribution) + "</div>" : "")
+    (q.attribution || q.attributionImage
+      ? '<div class="quote-attribution">' +
+        (q.attribution ? "<span>" + esc(q.attribution) + "</span>" : "") +
+        (q.attributionImage
+          ? '<a class="quote-attribution-img" href="' +
+            esc(q.attributionHref || "#") +
+            '" target="_blank" rel="noopener"><img src="' +
+            esc(q.attributionImage) +
+            '" alt="' +
+            esc(q.attributionImageAlt || "") +
+            '"></a>'
+          : "") +
+        "</div>"
+      : "")
   );
 }
 
