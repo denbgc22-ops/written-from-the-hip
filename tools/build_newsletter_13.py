@@ -348,7 +348,20 @@ footer = footer.replace("Thx 4 for taking the time", "Thx 4 taking the time")
 
 # subscribe button -> "Join Our Loving Family" + family progress bar under it
 FAMILY_COUNT = "699"
-footer = footer.replace("\n                    Subscribe\n", "\n                    Join Our Loving Family\n", 1)
+footer = footer.replace("\n                    Subscribe\n", "\n                    Click To Join Our Loving Family\n", 1)
+footer = footer.replace('style="display:block; padding:14px 34px; font-family:Verdana', 'style="display:block; padding:14px 34px; text-align:justify; text-align-last:justify; font-family:Verdana', 1)
+footer = footer.replace('text-align-last:justify; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:15px; text-transform:uppercase;', 'text-align-last:justify; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:24px; line-height:1; text-transform:uppercase;', 1)
+footer = footer.replace('padding:14px 34px; text-align:justify;', 'padding:3px 16px; text-align:justify;', 1)
+footer = footer.replace('<a href="https://writtenfromthehip.com/page.html?p=subscribe" target="_blank" style="display:block; padding:3px 16px;', '<a href="https://writtenfromthehip.com/page.html?p=subscribe" target="_blank" class="wfth-btn-join" style="display:block; padding:3px 16px;', 1)
+# phones: shrink button text so each button stays on one line
+header = header.replace("    .wfth-hide-mobile { display:none !important; }\n", "    .wfth-hide-mobile { display:none !important; }\n    .wfth-btn-join { font-size:calc(4.4vw - 3px) !important; }\n    .wfth-btn-fwd { font-size:calc(3.8vw - 3px) !important; }\n", 1)
+# make the footer buttons as wide as the section boxes (same 20px side padding, 100% width)
+footer = footer.replace('<td align="center" style="padding:36px 24px 14px;">', '<td align="center" class="wfth-pad" style="padding:36px 20px 14px;">', 1)
+footer = footer.replace("""            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" style="background-color:#39ff14;""", """            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" style="background-color:#39ff14;""", 1)
 progress = """            <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:480px; max-width:100%; margin-top:18px; margin-bottom:12px;">
               <tr>
                 <td align="center" width="120" style="width:120px; padding-right:10px; line-height:1.3; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:13px; color:#39ff14;">""" + FAMILY_COUNT + """ current family members</td>
@@ -376,11 +389,11 @@ ISSUE_NAME = "Don't Tip Family Owned Small Businesses"
 fwd_subject = "Written From The Hip - " + ISSUE_NAME
 fwd_body = "You need to read this week's Written From The Hip: " + ISSUE_NAME + "\n\nhttps://writtenfromthehip.com/" + ISSUE_FILE + "\n\nJoin the family: https://writtenfromthehip.com/page.html?p=subscribe"
 fwd_href = "mailto:?subject=" + quote(fwd_subject) + "&amp;body=" + quote(fwd_body)
-forward = """            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:4px;">
+forward = """            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:4px;">
               <tr>
                 <td align="center" style="background-color:#ff0000; border-radius:24px;">
-                  <a href=\"""" + fwd_href + """\" style="display:block; padding:12px 28px; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:14px; color:#ffffff; text-decoration:none;">
-                    forward this email or we will find you
+                  <a href=\"""" + fwd_href + """\" class="wfth-btn-fwd" style="display:block; padding:3px 16px; text-align:justify; text-align-last:justify; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:20px; line-height:1; color:#ffffff; text-decoration:none;">
+                    click to forward this email or we will find you
                   </a>
                 </td>
               </tr>
