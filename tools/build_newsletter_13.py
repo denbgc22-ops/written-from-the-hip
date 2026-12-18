@@ -346,34 +346,56 @@ pubdome = pub_section[:i0] + sub_rows + pub_section[j0:]
 
 footer = footer.replace("Thx 4 for taking the time", "Thx 4 taking the time")
 
-# each letter cycles yellow, blue, red, green, purple (black outline keeps every letter readable)
+# footer buttons: each word in its own cell so words spread edge to edge and
+# letters never split up (email apps ignore text-align-last / vw tricks).
+# Letters cycle yellow, blue, red, green, purple; a letter that matches the
+# button color uses a darker shade so it never disappears (some apps drop text-shadow).
 RAINBOW = ["#ffe81f", "#1e90ff", "#ff0000", "#39ff14", "#b026ff"]
-def rainbow(text):
+def rainbow(text, swap=None):
     out, k = [], 0
     for ch in text:
         if ch == " ":
             out.append(" ")
-        else:
-            out.append('<span style="color:' + RAINBOW[k % len(RAINBOW)] + ';">' + ch + "</span>")
-            k += 1
+            continue
+        c = RAINBOW[k % len(RAINBOW)]
+        if swap and c in swap:
+            c = swap[c]
+        out.append('<span style="color:' + c + ';">' + ch + "</span>")
+        k += 1
     return "".join(out)
 
-# subscribe button -> "Join Our Loving Family" + family progress bar under it
-FAMILY_COUNT = "699"
-footer = footer.replace("\n                    Subscribe\n", "\n                    " + rainbow("Click To Join Our Loving Family") + "\n", 1)
-footer = footer.replace('style="display:block; padding:14px 34px; font-family:Verdana', 'style="display:block; padding:14px 34px; text-align:justify; text-align-last:justify; font-family:Verdana', 1)
-footer = footer.replace('text-align-last:justify; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:15px; text-transform:uppercase;', 'text-align-last:justify; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:24px; line-height:1; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; text-transform:uppercase;', 1)
-footer = footer.replace('padding:14px 34px; text-align:justify;', 'padding:3px 16px; text-align:justify;', 1)
-footer = footer.replace('<a href="https://writtenfromthehip.com/page.html?p=subscribe" target="_blank" style="display:block; padding:3px 16px;', '<a href="https://writtenfromthehip.com/page.html?p=subscribe" target="_blank" class="wfth-btn-join" style="display:block; padding:3px 16px;', 1)
-# phones: shrink button text so each button stays on one line
-header = header.replace("    .wfth-hide-mobile { display:none !important; }\n", "    .wfth-hide-mobile { display:none !important; }\n    .wfth-btn-join { font-size:calc(4.4vw - 3px) !important; }\n    .wfth-btn-fwd { font-size:calc(3.8vw - 3px) !important; }\n", 1)
-# make the footer buttons as wide as the section boxes (same 20px side padding, 100% width)
+OUTLINE = "text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;"
+def word_button(text, href, bg, radius, size, cls, swap, upper=False, extra_style="", target=True):
+    words = text.split(" ")
+    cells = []
+    for i, w in enumerate(words):
+        align = "left" if i == 0 else ("right" if i == len(words) - 1 else "center")
+        pad = "padding:4px 0 4px 16px;" if i == 0 else ("padding:4px 16px 4px 0;" if i == len(words) - 1 else "padding:4px 0;")
+        if i > 0:  # equal-width spacer between words
+            cells.append('                      <td style="font-size:0; line-height:0;">&nbsp;</td>')
+        cells.append(
+            '                      <td width="1" align="' + align + '" style="' + pad + ' white-space:nowrap;">'
+            '<a href="' + href + '"' + (' target="_blank"' if target else "") + ' class="' + cls + '" style="font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:' + str(size) + 'px; line-height:1.1; ' + OUTLINE + (" text-transform:uppercase;" if upper else "") + ' text-decoration:none; white-space:nowrap;">'
+            + rainbow(w, swap) + "</a></td>")
+    return ('            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:' + bg + '; border-radius:' + radius + ';' + extra_style + '">\n'
+            '              <tr>\n                <td style="padding:0;">\n'
+            '                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">\n                    <tr>\n'
+            + "\n".join(cells) + '\n                    </tr>\n                  </table>\n                </td>\n              </tr>\n            </table>\n')
+
+# phones: smaller button text so each button stays on one line
+header = header.replace("    .wfth-hide-mobile { display:none !important; }\n",
+    "    .wfth-hide-mobile { display:none !important; }\n"
+    "    .wfth-btn-join { font-size:17px !important; }\n    .wfth-btn-fwd { font-size:14px !important; }\n"
+    "  }\n  @media (max-width: 420px) {\n"
+    "    .wfth-btn-join { font-size:12px !important; }\n    .wfth-btn-fwd { font-size:10px !important; }\n", 1)
+
+# make the footer as wide as the section boxes (same side padding)
 footer = footer.replace('<td align="center" style="padding:36px 24px 14px;">', '<td align="center" class="wfth-pad" style="padding:36px 20px 14px;">', 1)
-footer = footer.replace("""            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td align="center" style="background-color:#39ff14;""", """            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td align="center" style="background-color:#39ff14;""", 1)
+
+# subscribe button -> "Click To Join Our Loving Family" + family progress bar under it
+FAMILY_COUNT = "699"
+join_btn = word_button("Click To Join Our Loving Family", "https://writtenfromthehip.com/page.html?p=subscribe",
+                       "#39ff14", "6px", 24, "wfth-btn-join", {"#39ff14": "#0b6b00"}, upper=True)
 progress = """            <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:480px; max-width:100%; margin-top:18px; margin-bottom:12px;">
               <tr>
                 <td align="center" width="120" style="width:120px; padding-right:10px; line-height:1.3; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:13px; color:#39ff14;">""" + FAMILY_COUNT + """ current family members</td>
@@ -392,8 +414,6 @@ progress = """            <table role="presentation" width="480" cellpadding="0"
               </tr>
             </table>
 """
-btn_end = "                </td>\n              </tr>\n            </table>\n          </td>\n        </tr>\n        <tr>\n          <td align=\"center\" style=\"padding:0 24px 30px;\">"
-assert btn_end in footer
 # "forward this email" box: opens a new email with this issue's link in it
 from urllib.parse import quote
 ISSUE_FILE = "newsletter-13.html"
@@ -401,17 +421,13 @@ ISSUE_NAME = "Don't Tip Family Owned Small Businesses"
 fwd_subject = "Written From The Hip - " + ISSUE_NAME
 fwd_body = "You need to read this week's Written From The Hip: " + ISSUE_NAME + "\n\nhttps://writtenfromthehip.com/" + ISSUE_FILE + "\n\nJoin the family: https://writtenfromthehip.com/page.html?p=subscribe"
 fwd_href = "mailto:?subject=" + quote(fwd_subject) + "&amp;body=" + quote(fwd_body)
-forward = """            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:4px;">
-              <tr>
-                <td align="center" style="background-color:#ff0000; border-radius:24px;">
-                  <a href=\"""" + fwd_href + """\" class="wfth-btn-fwd" style="display:block; padding:3px 16px; text-align:justify; text-align-last:justify; font-family:Verdana, Geneva, sans-serif; font-weight:700; font-size:20px; line-height:1; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; color:#ffffff; text-decoration:none;">
-                    """ + rainbow("click to forward this email or we will find you.") + """
-                  </a>
-                </td>
-              </tr>
-            </table>
-"""
-footer = footer.replace(btn_end, btn_end.replace("            </table>\n          </td>", "            </table>\n" + progress + forward + "          </td>", 1), 1)
+forward = word_button("click to forward this email or we will find you.", fwd_href, "#ff0000", "24px", 20,
+                      "wfth-btn-fwd", {"#ff0000": "#7a0000"}, extra_style=" margin-top:4px;", target=False)
+
+# swap the template's Subscribe button table for the new join button + bar + forward button
+i0 = footer.index('            <table role="presentation" cellpadding="0" cellspacing="0" border="0">\n              <tr>\n                <td align="center" style="background-color:#39ff14;')
+i1 = footer.index("            </table>\n", i0) + len("            </table>\n")
+footer = footer[:i0] + join_btn + progress + forward + footer[i1:]
 out = header + welcome + nfl_divider + waiver + d_book + book + d_otd + otd + d_fark + fark + d_venus + venus + d_pub + pubdome + footer
 open(ROOT + "newsletter-13.html", "w", encoding="utf-8").write(out)
 print("written", len(out))
